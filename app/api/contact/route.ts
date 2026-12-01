@@ -57,13 +57,13 @@ export async function POST(request: NextRequest) {
 
         <hr style="border: none; border-top: 1px solid #e5e7eb; margin: 30px 0;" />
         <p style="color: #9ca3af; font-size: 12px; text-align: center;">
-          Bu mesaj gulerinsaat.org web sitesinden gönderilmiştir.
+          Bu mesaj guleryapiproje.com web sitesinden gönderilmiştir.
         </p>
       </div>
     `
 
     const { error: emailError } = await resend.emails.send({
-      from: 'Güler Yapı Proje <noreply@gulerinsaat.org>',
+      from: 'Güler Yapı Proje <noreply@guleryapiproje.com>',
       to: 'guleryapiproje@gmail.com',
       replyTo: email,
       subject: emailSubject,

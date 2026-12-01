@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Güler Yapı Proje | Profesyonel Taşeronluk Hizmetleri",
     description: "Güler Yapı Proje, yılların deneyimi ile inşaat sektöründe taşeronluk hizmeti vermektedir.",
-    url: "https://gulerinsaat.org",
+    url: "https://guleryapiproje.com",
     siteName: "Güler Yapı Proje",
     locale: "tr_TR",
     type: "website",

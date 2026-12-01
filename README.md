@@ -1,6 +1,6 @@
 # Güler Yapı Proje
 
-Bir inşaat/taşeronluk firması için geliştirdiğim, canlıda yayında olan kurumsal web sitesi: [gulerinsaat.org](https://gulerinsaat.org)
+Bir inşaat/taşeronluk firması için geliştirdiğim, canlıda yayında olan kurumsal web sitesi: [guleryapiproje.com](https://guleryapiproje.com)
 
 Proje portföyü, iletişim formu ve medya galerisi içeriyor.
 
@@ -30,7 +30,7 @@ npm install
 `.env.local` oluştur:
 
 ```env
-NEXT_PUBLIC_R2_URL=https://media.gulerinsaat.org
+NEXT_PUBLIC_R2_URL=https://media.guleryapiproje.com
 NEXT_PUBLIC_SITE_URL=http://localhost:3000
 RESEND_API_KEY=re_xxx
 ```
@@ -67,7 +67,7 @@ Vercel'e push edildiğinde auto-deploy tetiklenir. Production env'leri Vercel da
 
 ## İletişim
 
-- **Website:** [gulerinsaat.org](https://gulerinsaat.org)
+- **Website:** [guleryapiproje.com](https://guleryapiproje.com)
 - **Email:** guleryapiproje@gmail.com
 - **Telefon:** +90 532 437 22 64
 - **Adres:** Havaalanı, Gülyüzü Sk. 36 A, 34230 Esenler/İstanbul

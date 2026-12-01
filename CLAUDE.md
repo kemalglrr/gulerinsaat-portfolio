@@ -1,10 +1,10 @@
-# CLAUDE.md — Güler Yapı Proje (gulerinsaat.org)
+# CLAUDE.md — Güler Yapı Proje (guleryapiproje.com)
 
 Bu dosya bu repoda çalışan Claude (Claude Code) içindir. Her oturumda önce bunu oku.
 
 ## Proje
 Aile inşaat şirketi "Güler Yapı Proje" için kurumsal/portföy sitesi.
-- Domain: gulerinsaat.org (Namecheap)
+- Domain: guleryapiproje.com (Namecheap, DNS Cloudflare'de; eski gulerinsaat.org 2026-11 iptal oldu)
 - Stack: Next.js + TypeScript + Tailwind, Vercel'de deploy (free tier)
 - İçerik: şirket tanıtımı, proje portföyü (foto/video galerisi), iletişim formu
 - Mail: Resend (free), iletişim formundan mail

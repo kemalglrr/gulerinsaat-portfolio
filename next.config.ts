@@ -11,7 +11,7 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: 'https',
-        hostname: 'media.gulerinsaat.org',
+        hostname: 'media.guleryapiproje.com',
         port: '',
         pathname: '/**',
       },
