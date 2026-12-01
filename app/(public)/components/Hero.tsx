@@ -43,7 +43,7 @@ export default function Hero() {
             {/* Feature Cards */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="bg-white border border-gray-200 rounded-2xl p-8">
-                <div className="w-14 h-14 rounded-xl bg-white border-2 border-gray-900 flex items-center justify-center mb-6">
+                <div className="w-14 h-14 rounded-xl bg-white border-2 border-orange-500 flex items-center justify-center mb-6">
                   <Users2 className="w-8 h-8 text-navy" />
                 </div>
                 <h3 className="text-2xl font-bold text-gray-900 mb-4">Profesyonel Ekip</h3>
@@ -64,7 +64,7 @@ export default function Hero() {
               </div>
               
               <div className="bg-white border border-gray-200 rounded-2xl p-8">
-                <div className="w-14 h-14 rounded-xl bg-white border-2 border-gray-900 flex items-center justify-center mb-6">
+                <div className="w-14 h-14 rounded-xl bg-white border-2 border-orange-500 flex items-center justify-center mb-6">
                   <Zap className="w-8 h-8 text-navy" />
                 </div>
                 <h3 className="text-2xl font-bold text-gray-900 mb-4">Hızlı & Kaliteli</h3>
@@ -89,17 +89,17 @@ export default function Hero() {
           {/* Stats */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
             <div className="bg-white border-2 border-gray-200 rounded-2xl p-8 text-center">
-              <div className="text-5xl md:text-6xl font-bold text-navy mb-2">150+</div>
+              <div className="text-5xl md:text-6xl font-bold text-orange-500 mb-2">150+</div>
               <div className="text-gray-700 text-lg">Tamamlanan Proje</div>
             </div>
             
             <div className="bg-white border-2 border-gray-200 rounded-2xl p-8 text-center">
-              <div className="text-5xl md:text-6xl font-bold text-navy mb-2">30+</div>
+              <div className="text-5xl md:text-6xl font-bold text-orange-500 mb-2">30+</div>
               <div className="text-gray-700 text-lg">Yıllık Deneyim</div>
             </div>
             
             <div className="bg-white border-2 border-gray-200 rounded-2xl p-8 text-center">
-              <div className="text-5xl md:text-6xl font-bold text-navy mb-2">500+</div>
+              <div className="text-5xl md:text-6xl font-bold text-orange-500 mb-2">500+</div>
               <div className="text-gray-700 text-lg">Mutlu Müşteri</div>
             </div>
           </div>

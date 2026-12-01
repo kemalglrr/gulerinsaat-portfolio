@@ -58,13 +58,10 @@ export default function Contact() {
   }
 
   return (
-    <section id="iletisim" className="relative pt-16 pb-32 px-4 bg-white">
+    <section id="iletisim" className="relative pt-24 md:pt-28 pb-32 px-4 bg-white">
       <div className="container mx-auto relative z-10">
         {/* Başlık */}
         <div className="text-center mb-16">
-          <div className="inline-block mb-10 px-4 py-1.5 bg-orange-50 rounded-full">
-            <span className="text-orange-700 font-semibold text-xs tracking-[0.2em]">BİZE ULAŞIN</span>
-          </div>
           <h2 className="text-5xl md:text-6xl lg:text-7xl font-bold text-gray-900 mb-6 tracking-tight">
             Teklif Alın
           </h2>
@@ -92,7 +89,7 @@ export default function Contact() {
                 
                 <div className="space-y-6">
                   <div className="flex items-start gap-4">
-                    <div className="p-3 bg-white border-2 border-gray-900 rounded-lg">
+                    <div className="p-3 bg-white border-2 border-orange-500 rounded-lg">
                       <Phone className="w-6 h-6 text-navy" />
                     </div>
                     <div>
@@ -104,7 +101,7 @@ export default function Contact() {
                   </div>
                   
                   <div className="flex items-start gap-4">
-                    <div className="p-3 bg-white border-2 border-gray-900 rounded-lg">
+                    <div className="p-3 bg-white border-2 border-orange-500 rounded-lg">
                       <Mail className="w-6 h-6 text-navy" />
                     </div>
                     <div>
@@ -116,7 +113,7 @@ export default function Contact() {
                   </div>
                   
                   <div className="flex items-start gap-4">
-                    <div className="p-3 bg-white border-2 border-gray-900 rounded-lg">
+                    <div className="p-3 bg-white border-2 border-orange-500 rounded-lg">
                       <MapPin className="w-6 h-6 text-navy" />
                     </div>
                     <div>
