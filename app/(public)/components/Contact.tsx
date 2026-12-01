@@ -89,10 +89,10 @@ export default function Contact() {
                   İletişim Bilgileri
                 </h3>
                 
-                <div className="space-y-6">
-                  <div className="flex items-start gap-4">
-                    <div className="p-3 bg-white border-2 border-orange-500 rounded-lg shadow-sm">
-                      <Phone className="w-6 h-6 text-orange-500" />
+                <div className="space-y-8">
+                  <div className="flex items-center gap-5">
+                    <div className="flex-shrink-0 p-3.5 bg-white border-2 border-orange-500 rounded-xl shadow-sm">
+                      <Phone className="w-7 h-7 text-orange-500" />
                     </div>
                     <div>
                       <p className="text-gray-500 text-sm mb-1">Telefon</p>
@@ -102,9 +102,9 @@ export default function Contact() {
                     </div>
                   </div>
                   
-                  <div className="flex items-start gap-4">
-                    <div className="p-3 bg-white border-2 border-orange-500 rounded-lg shadow-sm">
-                      <Mail className="w-6 h-6 text-orange-500" />
+                  <div className="flex items-center gap-5">
+                    <div className="flex-shrink-0 p-3.5 bg-white border-2 border-orange-500 rounded-xl shadow-sm">
+                      <Mail className="w-7 h-7 text-orange-500" />
                     </div>
                     <div>
                       <p className="text-gray-500 text-sm mb-1">Email</p>
@@ -114,14 +114,14 @@ export default function Contact() {
                     </div>
                   </div>
                   
-                  <div className="flex items-start gap-4">
-                    <div className="p-3 bg-white border-2 border-orange-500 rounded-lg shadow-sm">
-                      <MapPin className="w-6 h-6 text-orange-500" />
+                  <div className="flex items-center gap-5">
+                    <div className="flex-shrink-0 p-3.5 bg-white border-2 border-orange-500 rounded-xl shadow-sm">
+                      <MapPin className="w-7 h-7 text-orange-500" />
                     </div>
                     <div>
                       <p className="text-gray-500 text-sm mb-1">Adres</p>
                       <p className="text-gray-900 text-lg font-semibold">
-                        Havaalanı, Gülyüzü Sk. 36 A, 34230 Esenler/İstanbul
+                        Havaalanı, Gülyüzü Sk. 36 A, 34230 Esenler / İstanbul
                       </p>
                     </div>
                   </div>
