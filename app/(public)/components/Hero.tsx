@@ -39,7 +39,7 @@ export default function Hero() {
                 </div>
               </div>
               <p className="text-lg md:text-xl text-gray-100 leading-relaxed">
-                30+ yıllık sektör deneyimimizle, tüm yapı projelerinde kalite ve güvenliği ön planda tutuyoruz. Modern inşaat teknolojileri ve uzman kadromuzla, her türlü yapı projesinde mükemmelliği hedefliyoruz.
+                30+ yıllık sektör deneyimimizle, tüm yapı projelerinde kalite ve güvenliği ön planda tutuyoruz. Modern inşaat teknolojileri ve uzman kadromuzla, her projede işi ilk seferde doğru yapmayı ve kaliteden ödün vermeden zamanında teslim etmeyi hedefliyoruz.
               </p>
             </div>
 
