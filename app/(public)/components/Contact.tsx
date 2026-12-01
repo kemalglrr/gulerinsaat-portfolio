@@ -76,7 +76,7 @@ export default function Contact() {
           <div className="flex flex-col gap-6">
               {/* Taşeron - Üstte */}
               <div className="relative overflow-hidden bg-gradient-to-br from-navy to-anthracite rounded-2xl p-8 shadow-xl shadow-navy/20">
-                <div aria-hidden className="pointer-events-none absolute -bottom-16 -right-16 h-48 w-48 rounded-full bg-orange-500/20 blur-3xl" />
+                <div aria-hidden className="pointer-events-none absolute -bottom-20 -right-20 h-48 w-48 rounded-full bg-orange-500/10 blur-3xl" />
                 <h4 className="relative text-sm font-semibold tracking-[0.2em] uppercase mb-3 text-orange-300">
                   Taşeron
                 </h4>
