@@ -4,6 +4,10 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  /* Marka paleti: turuncu = vurgu, gece mavisi = ana koyu, antrasit = koyu yüzey */
+  --color-navy: #14254a;
+  --color-navy-dark: #0c1730;
+  --color-anthracite: #2e333a;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);

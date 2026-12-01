@@ -84,28 +84,28 @@ export default function ProjectCard({ project, onClick }: ProjectCardProps) {
           <div className="flex flex-wrap items-center gap-3 text-sm text-gray-500 mb-4 pb-4 border-b border-slate-100">
             {project.location && (
               <div className="flex items-center gap-1">
-                <MapPin className="w-4 h-4 text-orange-500" />
+                <MapPin className="w-4 h-4 text-slate-500" />
                 <span>{project.location}</span>
               </div>
             )}
             
             {imageCount > 0 && (
               <div className="flex items-center gap-1">
-                <ImageIcon className="w-4 h-4 text-orange-500" />
+                <ImageIcon className="w-4 h-4 text-slate-500" />
                 <span>{imageCount} Fotoğraf</span>
               </div>
             )}
             
             {videoCount > 0 && (
               <div className="flex items-center gap-1">
-                <Video className="w-4 h-4 text-orange-500" />
+                <Video className="w-4 h-4 text-slate-500" />
                 <span>{videoCount} Video</span>
               </div>
             )}
           </div>
           
           {/* Detay Butonu */}
-          <button className="w-full py-3 bg-orange-500 hover:bg-orange-600 text-white font-semibold rounded-lg transition-all duration-300">
+          <button className="w-full py-3 bg-navy hover:bg-navy-dark text-white font-semibold rounded-lg transition-all duration-300">
             Detayları İncele
           </button>
         </div>

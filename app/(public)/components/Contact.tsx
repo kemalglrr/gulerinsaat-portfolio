@@ -92,8 +92,8 @@ export default function Contact() {
                 
                 <div className="space-y-6">
                   <div className="flex items-start gap-4">
-                    <div className="p-3 bg-orange-500 rounded-lg">
-                      <Phone className="w-6 h-6 text-white" />
+                    <div className="p-3 bg-white border-2 border-gray-900 rounded-lg">
+                      <Phone className="w-6 h-6 text-navy" />
                     </div>
                     <div>
                       <p className="text-gray-500 text-sm mb-1">Telefon</p>
@@ -104,8 +104,8 @@ export default function Contact() {
                   </div>
                   
                   <div className="flex items-start gap-4">
-                    <div className="p-3 bg-orange-500 rounded-lg">
-                      <Mail className="w-6 h-6 text-white" />
+                    <div className="p-3 bg-white border-2 border-gray-900 rounded-lg">
+                      <Mail className="w-6 h-6 text-navy" />
                     </div>
                     <div>
                       <p className="text-gray-500 text-sm mb-1">Email</p>
@@ -116,8 +116,8 @@ export default function Contact() {
                   </div>
                   
                   <div className="flex items-start gap-4">
-                    <div className="p-3 bg-orange-500 rounded-lg">
-                      <MapPin className="w-6 h-6 text-white" />
+                    <div className="p-3 bg-white border-2 border-gray-900 rounded-lg">
+                      <MapPin className="w-6 h-6 text-navy" />
                     </div>
                     <div>
                       <p className="text-gray-500 text-sm mb-1">Adres</p>
