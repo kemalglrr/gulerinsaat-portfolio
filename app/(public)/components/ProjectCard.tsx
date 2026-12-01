@@ -37,7 +37,7 @@ export default function ProjectCard({ project, onClick }: ProjectCardProps) {
       onClick={onClick}
       className="cursor-pointer group h-full"
     >
-      <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden hover:shadow-lg transition-all duration-300 h-full flex flex-col">
+      <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-navy/10 hover:border-slate-300 h-full flex flex-col">
         {/* Proje Görseli */}
         <div className="relative aspect-video overflow-hidden bg-slate-100">
           {project.thumbnail ? (
@@ -55,7 +55,7 @@ export default function ProjectCard({ project, onClick }: ProjectCardProps) {
           )}
           
           {/* Overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+          <div className="absolute inset-0 bg-gradient-to-t from-navy/60 via-navy/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
           
           {/* Status Badge */}
           {status && statusStyle && (
@@ -70,12 +70,12 @@ export default function ProjectCard({ project, onClick }: ProjectCardProps) {
         
         {/* Proje Bilgileri */}
         <div className="p-6 flex-1 flex flex-col">
-          <h3 className="text-2xl font-bold text-gray-900 mb-3 group-hover:text-orange-500 transition-colors">
+          <h3 className="text-2xl font-bold text-navy mb-3 group-hover:text-orange-500 transition-colors">
             {project.title}
           </h3>
           
           {project.description && (
-            <p className="text-gray-600 mb-4 line-clamp-2 flex-1">
+            <p className="text-slate-600 mb-4 line-clamp-2 flex-1">
               {project.description}
             </p>
           )}
@@ -105,7 +105,7 @@ export default function ProjectCard({ project, onClick }: ProjectCardProps) {
           </div>
           
           {/* Detay Butonu */}
-          <button className="w-full py-3 bg-navy hover:bg-navy-dark text-white font-semibold rounded-lg transition-all duration-300">
+          <button className="w-full py-3 bg-gradient-to-r from-navy to-navy-dark text-white font-semibold rounded-lg shadow-md shadow-navy/20 transition-all duration-300 group-hover:shadow-lg group-hover:shadow-navy/30 group-hover:brightness-125">
             Detayları İncele
           </button>
         </div>

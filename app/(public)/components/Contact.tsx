@@ -58,39 +58,41 @@ export default function Contact() {
   }
 
   return (
-    <section id="iletisim" className="relative pt-24 md:pt-28 pb-32 px-4 bg-white">
+    <section id="iletisim" className="relative pt-24 md:pt-28 pb-32 px-4 bg-gradient-to-b from-white via-slate-50 to-slate-100">
       <div className="container mx-auto relative z-10">
         {/* Başlık */}
         <div className="text-center mb-16">
-          <h2 className="text-5xl md:text-6xl lg:text-7xl font-bold text-gray-900 mb-6 tracking-tight">
+          <h2 className="text-5xl md:text-6xl lg:text-7xl font-bold text-navy mb-6 tracking-tight">
             Teklif Alın
           </h2>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+          <p className="text-xl text-slate-600 max-w-2xl mx-auto">
             Projeleriniz için bizimle iletişime geçin
           </p>
+          <div aria-hidden className="mx-auto mt-6 h-1 w-16 rounded-full bg-gradient-to-r from-orange-500 to-orange-400" />
         </div>
         
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12">
           {/* Sol Taraf - Taşeron ve İletişim Bilgileri */}
           <div className="flex flex-col gap-6">
               {/* Taşeron - Üstte */}
-              <div className="bg-gray-100 border border-gray-200 rounded-2xl p-8">
-                <h4 className="text-2xl font-bold mb-4 text-gray-900">
+              <div className="relative overflow-hidden bg-gradient-to-br from-navy to-anthracite rounded-2xl p-8 shadow-xl shadow-navy/20">
+                <div aria-hidden className="pointer-events-none absolute -bottom-16 -right-16 h-48 w-48 rounded-full bg-orange-500/20 blur-3xl" />
+                <h4 className="relative text-sm font-semibold tracking-[0.2em] uppercase mb-3 text-orange-300">
                   Taşeron
                 </h4>
-                <p className="text-xl text-gray-700 font-semibold">Cevdet Güler</p>
+                <p className="relative text-2xl text-white font-bold">Cevdet Güler</p>
               </div>
               
               {/* İletişim Bilgileri - Altta */}
-              <div className="bg-gray-50 border border-gray-200 rounded-2xl p-8 flex-1">
-                <h3 className="text-3xl font-bold text-gray-900 mb-8">
+              <div className="bg-white border border-slate-200 rounded-2xl p-8 flex-1 shadow-sm">
+                <h3 className="text-3xl font-bold text-navy mb-8">
                   İletişim Bilgileri
                 </h3>
                 
                 <div className="space-y-6">
                   <div className="flex items-start gap-4">
-                    <div className="p-3 bg-white border-2 border-orange-500 rounded-lg">
-                      <Phone className="w-6 h-6 text-navy" />
+                    <div className="p-3 bg-white border-2 border-orange-500 rounded-lg shadow-sm">
+                      <Phone className="w-6 h-6 text-orange-500" />
                     </div>
                     <div>
                       <p className="text-gray-500 text-sm mb-1">Telefon</p>
@@ -101,8 +103,8 @@ export default function Contact() {
                   </div>
                   
                   <div className="flex items-start gap-4">
-                    <div className="p-3 bg-white border-2 border-orange-500 rounded-lg">
-                      <Mail className="w-6 h-6 text-navy" />
+                    <div className="p-3 bg-white border-2 border-orange-500 rounded-lg shadow-sm">
+                      <Mail className="w-6 h-6 text-orange-500" />
                     </div>
                     <div>
                       <p className="text-gray-500 text-sm mb-1">Email</p>
@@ -113,8 +115,8 @@ export default function Contact() {
                   </div>
                   
                   <div className="flex items-start gap-4">
-                    <div className="p-3 bg-white border-2 border-orange-500 rounded-lg">
-                      <MapPin className="w-6 h-6 text-navy" />
+                    <div className="p-3 bg-white border-2 border-orange-500 rounded-lg shadow-sm">
+                      <MapPin className="w-6 h-6 text-orange-500" />
                     </div>
                     <div>
                       <p className="text-gray-500 text-sm mb-1">Adres</p>
@@ -128,8 +130,8 @@ export default function Contact() {
           </div>
           
           {/* İletişim Formu */}
-          <div className="bg-white border border-gray-200 rounded-2xl p-8 shadow-lg flex flex-col">
-              <h3 className="text-3xl font-bold text-gray-900 mb-8">
+          <div className="bg-white border border-slate-200 rounded-2xl p-8 shadow-xl shadow-navy/10 flex flex-col">
+              <h3 className="text-3xl font-bold text-navy mb-8">
                 Bize Ulaşın
               </h3>
               
@@ -194,7 +196,7 @@ export default function Contact() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-4 bg-orange-500 hover:bg-orange-600 text-white font-bold rounded-lg text-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                  className="w-full py-4 bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white font-bold rounded-lg text-lg shadow-lg shadow-orange-500/25 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                 >
                   {isSubmitting ? (
                     <>

@@ -28,16 +28,17 @@ export default function Projects() {
 
   return (
     <>
-      <section id="projeler" className="relative pt-20 pb-16 px-4 bg-white">
+      <section id="projeler" className="relative pt-24 pb-24 px-4 bg-gradient-to-b from-white via-slate-50 to-white">
         <div className="container mx-auto">
           {/* Başlık */}
           <div className="text-center mb-16">
-            <h2 className="text-6xl md:text-7xl lg:text-8xl font-bold text-gray-900 mb-6 tracking-tight">
+            <h2 className="text-6xl md:text-7xl lg:text-8xl font-bold text-navy mb-6 tracking-tight">
               Projeler
             </h2>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+            <p className="text-xl text-slate-600 max-w-2xl mx-auto">
               Başarıyla tamamladığımız ve devam eden inşaat projelerimiz
             </p>
+            <div aria-hidden className="mx-auto mt-6 h-1 w-16 rounded-full bg-gradient-to-r from-orange-500 to-orange-400" />
           </div>
 
           {/* Proje Grid */}

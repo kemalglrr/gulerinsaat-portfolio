@@ -21,7 +21,7 @@ export default function Navigation() {
   ]
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-white backdrop-blur-xl border-b border-gray-200 shadow-md">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-xl border-b border-slate-200/80 shadow-sm shadow-navy/5">
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
@@ -44,14 +44,14 @@ export default function Navigation() {
               <button
                 key={item.id}
                 onClick={() => scrollToSection(item.id)}
-                className="px-6 py-2 text-gray-600 hover:text-orange-500 rounded-lg font-medium transition-all duration-200"
+                className="px-6 py-2 text-slate-600 hover:text-navy rounded-lg font-medium transition-all duration-200"
               >
                 {item.label}
               </button>
             ))}
             <button
               onClick={() => scrollToSection('iletisim')}
-              className="ml-2 px-6 py-2.5 text-gray-600 hover:text-orange-500 font-semibold transition-all duration-200"
+              className="ml-2 px-6 py-2.5 bg-navy hover:bg-navy-dark text-white rounded-lg font-semibold shadow-md shadow-navy/20 transition-all duration-200"
             >
               Teklif Alın
             </button>
