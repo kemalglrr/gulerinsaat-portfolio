@@ -174,8 +174,9 @@ export default function Contact() {
                   <input
                     {...register('phone')}
                     type="tel"
+                    inputMode="tel"
+                    autoComplete="tel"
                     className="w-full px-4 py-3 bg-gray-50 border border-slate-300 rounded-lg text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all"
-                    placeholder="0555 123 4567"
                   />
                 </div>
                 
