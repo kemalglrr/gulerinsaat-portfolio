@@ -2,13 +2,10 @@
 
 import { useState } from 'react'
 import { ProjectWithMedia } from '@/lib/types/database'
-import { getProjects } from '@/lib/projects'
 import ProjectCard from './ProjectCard'
 import ProjectModal from './ProjectModal'
 
-const projects = getProjects()
-
-export default function Projects() {
+export default function Projects({ projects }: { projects: ProjectWithMedia[] }) {
   const [selectedProject, setSelectedProject] = useState<ProjectWithMedia | null>(null)
 
   if (projects.length === 0) {
