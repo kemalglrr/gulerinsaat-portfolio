@@ -64,7 +64,7 @@ export async function POST(request: NextRequest) {
 
     const { error: emailError } = await resend.emails.send({
       from: 'Güler Yapı Proje <noreply@guleryapiproje.com>',
-      to: 'guleryapiproje@gmail.com',
+      to: 'info@guleryapiproje.com',
       replyTo: email,
       subject: emailSubject,
       html: emailHtml,

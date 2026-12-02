@@ -68,6 +68,6 @@ Vercel'e push edildiğinde auto-deploy tetiklenir. Production env'leri Vercel da
 ## İletişim
 
 - **Website:** [guleryapiproje.com](https://guleryapiproje.com)
-- **Email:** guleryapiproje@gmail.com
+- **Email:** info@guleryapiproje.com
 - **Telefon:** +90 532 437 22 64
 - **Adres:** Havaalanı, Gülyüzü Sk. 36 A, 34230 Esenler/İstanbul

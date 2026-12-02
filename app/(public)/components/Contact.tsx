@@ -108,8 +108,8 @@ export default function Contact() {
                     </div>
                     <div>
                       <p className="text-gray-500 text-sm mb-1">Email</p>
-                      <a href="mailto:guleryapiproje@gmail.com" className="text-gray-900 text-lg font-semibold">
-                        guleryapiproje@gmail.com
+                      <a href="mailto:info@guleryapiproje.com" className="text-gray-900 text-lg font-semibold">
+                        info@guleryapiproje.com
                       </a>
                     </div>
                   </div>
