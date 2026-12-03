@@ -37,8 +37,8 @@ export function ConfirmButton({ message, children }: { message: string; children
 type SortItem = { id: string; node: React.ReactNode }
 
 /**
- * Sıralanabilir liste/ızgara. Sıra ekranda anında değişir (tutamaktan sürükle, sıra numarası yaz
- * ya da oklarla), sunucuya arka planda tek seferde kaydedilir.
+ * Sıralanabilir liste/ızgara. Sıra ekranda anında değişir (tutamaktan sürükle ya da sıra numarası yaz),
+ * sunucuya arka planda tek seferde kaydedilir.
  */
 export function Sortable({
   items,
@@ -93,8 +93,6 @@ export function Sortable({
     })
   }
 
-  const arrow = 'h-8 w-8 rounded-md border border-slate-300 leading-none hover:bg-slate-100 disabled:opacity-30'
-
   return (
     <div>
       <p className="mb-2 h-4 text-xs text-slate-500">
@@ -131,9 +129,6 @@ export function Sortable({
               >
                 ⠿
               </span>
-              <button type="button" disabled={i === 0} onClick={() => moveTo(id, i - 1)} className={arrow} aria-label="Öne al">
-                {grid ? '←' : '↑'}
-              </button>
               <input
                 key={`${id}-${i}`}
                 type="number"
@@ -149,15 +144,6 @@ export function Sortable({
                 }}
                 className="h-8 w-12 rounded-md border border-slate-300 text-center text-sm"
               />
-              <button
-                type="button"
-                disabled={i === order.length - 1}
-                onClick={() => moveTo(id, i + 1)}
-                className={arrow}
-                aria-label="Geriye al"
-              >
-                {grid ? '→' : '↓'}
-              </button>
             </div>
             {!grid && nodes.get(id)}
           </li>
@@ -242,11 +228,17 @@ export function Uploader({ projectId }: { projectId: string }) {
       const label = `${i + 1}/${list.length} · ${file.name}`
       try {
         setStatus(`${label} hazırlanıyor…`)
-        const ticket = await requestUpload(projectId, { contentType: file.type, size: file.size })
+        const ticket = await requestUpload(projectId, {
+          contentType: file.type,
+          size: file.size,
+        })
         if (!ticket.ok) throw new Error(ticket.error)
         await putWithProgress(ticket.url, file, (pct) => setStatus(`${label} · %${pct}`))
         setStatus(`${label} kontrol ediliyor…`)
-        const done = await confirmUpload(projectId, { path: ticket.path, type: ticket.type })
+        const done = await confirmUpload(projectId, {
+          path: ticket.path,
+          type: ticket.type,
+        })
         if (!done.ok) throw new Error(done.error)
       } catch (err) {
         failed++

@@ -1,7 +1,9 @@
 import Link from 'next/link'
-import { readProjects } from '@/lib/projects'
+import { mediaKey, readProjects } from '@/lib/projects'
 import { createProject, deleteProject, reorderProjects } from '../actions'
 import { ConfirmButton, Sortable, SubmitButton } from '../ui'
+
+const R2_URL = process.env.NEXT_PUBLIC_R2_URL ?? ''
 
 export default async function AdminHome() {
   const projects = await readProjects()
@@ -20,7 +22,9 @@ export default async function AdminHome() {
           />
           <SubmitButton>Ekle</SubmitButton>
         </form>
-        <p className="mt-2 text-xs text-slate-500">Yeni proje listenin en üstüne eklenir; açıklama ve fotoğrafları sonraki ekranda girersin.</p>
+        <p className="mt-2 text-xs text-slate-500">
+          Yeni proje listenin en üstüne eklenir; açıklama ve fotoğrafları sonraki ekranda girersin.
+        </p>
       </section>
 
       <section className="rounded-xl bg-white shadow-sm">
@@ -31,30 +35,49 @@ export default async function AdminHome() {
         <div className="px-3 pb-3">
           <Sortable
             onSave={reorderProjects}
-            items={projects.map((p) => ({
-              id: p.id,
-              node: (
-                <div className="flex min-w-0 flex-1 items-center gap-3">
-                  <Link href={`/admin/projeler/${p.id}`} className="min-w-0 flex-1">
-                    <div className="truncate font-medium hover:text-orange-600">{p.title}</div>
-                    <div className="text-sm text-slate-500">
-                      {p.media.length} dosya{p.location ? ` · ${p.location}` : ''}
-                    </div>
-                  </Link>
-                  <Link
-                    href={`/admin/projeler/${p.id}`}
-                    className="rounded-lg border border-slate-300 px-3 py-2 text-sm hover:bg-slate-50"
-                  >
-                    Düzenle
-                  </Link>
-                  <form action={deleteProject.bind(null, p.id)}>
-                    <ConfirmButton message={`"${p.title}" projesi ve tüm fotoğraf/videoları silinsin mi?`}>
-                      Sil
-                    </ConfirmButton>
-                  </form>
-                </div>
-              ),
-            }))}
+            items={projects.map((p) => {
+              const cover = p.media.find((m) => m.type === 'image')
+              return {
+                id: p.id,
+                node: (
+                  <div className="flex min-w-0 flex-1 items-center gap-3">
+                    <Link
+                      href={`/admin/projeler/${p.id}`}
+                      className="h-14 w-20 shrink-0 overflow-hidden rounded-md bg-slate-200"
+                    >
+                      {cover && (
+                        // eslint-disable-next-line @next/next/no-img-element -- admin küçük resmi; görsel optimizasyon kotası harcanmasın
+                        <img
+                          src={`${R2_URL}/${mediaKey(cover)}`}
+                          alt=""
+                          loading="lazy"
+                          draggable={false}
+                          className="h-full w-full object-cover"
+                        />
+                      )}
+                    </Link>
+                    <Link href={`/admin/projeler/${p.id}`} className="min-w-0 flex-1">
+                      <div className="truncate font-medium hover:text-orange-600">{p.title}</div>
+                      <div className="text-sm text-slate-500">
+                        {p.media.length} dosya
+                        {p.location ? ` · ${p.location}` : ''}
+                      </div>
+                    </Link>
+                    <Link
+                      href={`/admin/projeler/${p.id}`}
+                      className="rounded-lg border border-slate-300 px-3 py-2 text-sm hover:bg-slate-50"
+                    >
+                      Düzenle
+                    </Link>
+                    <form action={deleteProject.bind(null, p.id)}>
+                      <ConfirmButton message={`"${p.title}" projesi ve tüm fotoğraf/videoları silinsin mi?`}>
+                        Sil
+                      </ConfirmButton>
+                    </form>
+                  </div>
+                ),
+              }
+            })}
           />
         </div>
       </section>
