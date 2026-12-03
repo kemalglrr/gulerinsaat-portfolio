@@ -1,8 +1,8 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { mediaKey, readProjects } from '@/lib/projects'
-import { deleteMedia, deleteProject, moveMedia, updateProject } from '../../../actions'
-import { ConfirmButton, MoveButtons, SubmitButton, ToastForm, Uploader } from '../../../ui'
+import { deleteMedia, deleteProject, reorderMedia, updateProject } from '../../../actions'
+import { ConfirmButton, Sortable, SubmitButton, ToastForm, Uploader } from '../../../ui'
 
 const R2_URL = process.env.NEXT_PUBLIC_R2_URL ?? ''
 
@@ -46,37 +46,34 @@ export default async function EditProject({ params }: { params: Promise<{ id: st
         {project.media.length === 0 ? (
           <p className="mt-4 text-slate-500">Henüz dosya yok.</p>
         ) : (
-          <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
-            {project.media.map((m, i) => {
-              const src = `${R2_URL}/${mediaKey(m)}`
-              return (
-                <li key={m.path} className="overflow-hidden rounded-lg border border-slate-200">
-                  <div className="relative aspect-[4/3] bg-slate-200">
-                    {m.type === 'video' ? (
-                      <video src={src} preload="metadata" muted controls className="h-full w-full object-cover" />
-                    ) : (
-                      // eslint-disable-next-line @next/next/no-img-element -- admin önizlemesi; görsel optimizasyon kotası harcanmasın
-                      <img src={src} alt="" loading="lazy" className="h-full w-full object-cover" />
-                    )}
-                    <span className="absolute left-1 top-1 rounded bg-black/60 px-1.5 text-xs text-white">
-                      {i + 1}
-                      {m.type === 'video' ? ' · video' : ''}
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between p-2">
-                    <MoveButtons
-                      horizontal
-                      up={i > 0 ? moveMedia.bind(null, project.id, m.path, -1) : undefined}
-                      down={i < project.media.length - 1 ? moveMedia.bind(null, project.id, m.path, 1) : undefined}
-                    />
-                    <form action={deleteMedia.bind(null, project.id, m.path)}>
-                      <ConfirmButton message="Bu dosya kalıcı olarak silinsin mi?">Sil</ConfirmButton>
-                    </form>
-                  </div>
-                </li>
-              )
-            })}
-          </ul>
+          <div className="mt-4">
+            <Sortable
+              grid
+              onSave={reorderMedia.bind(null, project.id)}
+              items={project.media.map((m) => {
+                const src = `${R2_URL}/${mediaKey(m)}`
+                return {
+                  id: m.path,
+                  node: (
+                    <div className="relative aspect-[4/3] bg-slate-200">
+                      {m.type === 'video' ? (
+                        <video src={src} preload="metadata" muted controls className="h-full w-full object-cover" />
+                      ) : (
+                        // eslint-disable-next-line @next/next/no-img-element -- admin önizlemesi; görsel optimizasyon kotası harcanmasın
+                        <img src={src} alt="" loading="lazy" draggable={false} className="h-full w-full object-cover" />
+                      )}
+                      {m.type === 'video' && (
+                        <span className="absolute left-1 top-1 rounded bg-black/60 px-1.5 text-xs text-white">video</span>
+                      )}
+                      <form action={deleteMedia.bind(null, project.id, m.path)} className="absolute right-1 top-1">
+                        <ConfirmButton message="Bu dosya kalıcı olarak silinsin mi?">Sil</ConfirmButton>
+                      </form>
+                    </div>
+                  ),
+                }
+              })}
+            />
+          </div>
         )}
       </section>
 

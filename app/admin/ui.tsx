@@ -1,6 +1,6 @@
 'use client'
 
-import { useActionState, useState } from 'react'
+import { useActionState, useRef, useState } from 'react'
 import { useFormStatus } from 'react-dom'
 import { useRouter } from 'next/navigation'
 import { toast } from 'sonner'
@@ -27,36 +27,142 @@ export function ConfirmButton({ message, children }: { message: string; children
       onClick={(e) => {
         if (!window.confirm(message)) e.preventDefault()
       }}
-      className="rounded-lg border border-red-300 px-3 py-2 text-sm text-red-700 hover:bg-red-50 disabled:opacity-50"
+      className="rounded-lg border border-red-300 bg-white px-3 py-2 text-sm text-red-700 hover:bg-red-50 disabled:opacity-50"
     >
       {pending ? 'Siliniyor…' : children}
     </button>
   )
 }
 
-/** Yukarı/aşağı (veya sola/sağa) taşıma butonları. Uçtaki öğede ilgili buton pasif. */
-export function MoveButtons({
-  up,
-  down,
-  horizontal = false,
+type SortItem = { id: string; node: React.ReactNode }
+
+/**
+ * Sıralanabilir liste/ızgara. Sıra ekranda anında değişir (tutamaktan sürükle, sıra numarası yaz
+ * ya da oklarla), sunucuya arka planda tek seferde kaydedilir.
+ */
+export function Sortable({
+  items,
+  onSave,
+  grid = false,
 }: {
-  up?: () => Promise<void>
-  down?: () => Promise<void>
-  horizontal?: boolean
+  items: SortItem[]
+  onSave: (ids: string[]) => Promise<void>
+  grid?: boolean
 }) {
-  const cls = 'h-9 w-9 rounded-lg border border-slate-300 text-lg leading-none hover:bg-slate-100 disabled:opacity-30'
+  const serverIds = items.map((i) => i.id)
+  const [order, setOrder] = useState(serverIds)
+  const [base, setBase] = useState(serverIds)
+  const [dragging, setDragging] = useState<string | null>(null)
+  const [armed, setArmed] = useState<string | null>(null)
+  const [saving, setSaving] = useState<'idle' | 'pending' | 'saved'>('idle')
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  // Sunucudan gelen liste değiştiyse (ekleme/silme) yerel sırayı sıfırla; sadece sıra değiştiyse dokunma.
+  if (serverIds.join() !== base.join()) {
+    setBase(serverIds)
+    const same = serverIds.length === order.length && serverIds.every((id) => order.includes(id))
+    if (!same) setOrder(serverIds)
+  }
+
+  const nodes = new Map(items.map((i) => [i.id, i.node]))
+
+  function scheduleSave(next: string[]) {
+    setSaving('pending')
+    if (timer.current) clearTimeout(timer.current)
+    timer.current = setTimeout(async () => {
+      try {
+        await onSave(next)
+        setSaving('saved')
+      } catch (err) {
+        setSaving('idle')
+        toast.error(err instanceof Error ? err.message : 'Sıra kaydedilemedi')
+      }
+    }, 700)
+  }
+
+  function moveTo(id: string, index: number, save = true) {
+    setOrder((prev) => {
+      const from = prev.indexOf(id)
+      const to = Math.max(0, Math.min(prev.length - 1, index))
+      if (from === to) return prev
+      const next = [...prev]
+      next.splice(from, 1)
+      next.splice(to, 0, id)
+      if (save) scheduleSave(next)
+      return next
+    })
+  }
+
+  const arrow = 'h-8 w-8 rounded-md border border-slate-300 leading-none hover:bg-slate-100 disabled:opacity-30'
+
   return (
-    <div className={`flex gap-1 ${horizontal ? 'flex-row' : 'flex-col'}`}>
-      <form action={up}>
-        <button disabled={!up} className={cls} aria-label="Öne al">
-          {horizontal ? '←' : '↑'}
-        </button>
-      </form>
-      <form action={down}>
-        <button disabled={!down} className={cls} aria-label="Geriye al">
-          {horizontal ? '→' : '↓'}
-        </button>
-      </form>
+    <div>
+      <p className="mb-2 h-4 text-xs text-slate-500">
+        {saving === 'pending' ? 'Sıra kaydediliyor…' : saving === 'saved' ? 'Sıra kaydedildi ✓' : ''}
+      </p>
+      <ul className={grid ? 'grid grid-cols-2 gap-3 sm:grid-cols-3' : 'divide-y divide-slate-200'}>
+        {order.map((id, i) => (
+          <li
+            key={id}
+            draggable={armed === id}
+            onDragStart={(e) => {
+              setDragging(id)
+              e.dataTransfer.effectAllowed = 'move'
+            }}
+            onDragOver={(e) => {
+              if (!dragging) return
+              e.preventDefault()
+              if (dragging !== id) moveTo(dragging, i, false)
+            }}
+            onDragEnd={() => {
+              setDragging(null)
+              setArmed(null)
+              if (order.join() !== serverIds.join()) scheduleSave(order)
+            }}
+            className={`${grid ? 'overflow-hidden rounded-lg border border-slate-200 bg-white' : 'flex items-center gap-3 bg-white p-3'} ${dragging === id ? 'opacity-40' : ''}`}
+          >
+            {grid && nodes.get(id)}
+            <div className={`flex items-center gap-1 ${grid ? 'border-t border-slate-100 p-2' : ''}`}>
+              <span
+                title="Sürükle"
+                onPointerDown={() => setArmed(id)}
+                onPointerUp={() => setArmed(null)}
+                className="cursor-grab select-none px-1 text-xl leading-none text-slate-400 hover:text-slate-700 active:cursor-grabbing"
+              >
+                ⠿
+              </span>
+              <button type="button" disabled={i === 0} onClick={() => moveTo(id, i - 1)} className={arrow} aria-label="Öne al">
+                {grid ? '←' : '↑'}
+              </button>
+              <input
+                key={`${id}-${i}`}
+                type="number"
+                min={1}
+                max={order.length}
+                defaultValue={i + 1}
+                aria-label="Sıra numarası"
+                onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
+                onBlur={(e) => {
+                  const n = Number(e.currentTarget.value)
+                  if (Number.isInteger(n) && n >= 1) moveTo(id, n - 1)
+                  else e.currentTarget.value = String(i + 1)
+                }}
+                className="h-8 w-12 rounded-md border border-slate-300 text-center text-sm"
+              />
+              <button
+                type="button"
+                disabled={i === order.length - 1}
+                onClick={() => moveTo(id, i + 1)}
+                className={arrow}
+                aria-label="Geriye al"
+              >
+                {grid ? '→' : '↓'}
+              </button>
+            </div>
+            {!grid && nodes.get(id)}
+          </li>
+        ))}
+      </ul>
     </div>
   )
 }

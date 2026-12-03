@@ -43,10 +43,14 @@ function findProject(list: StoredProject[], id: string): StoredProject {
   return project
 }
 
-function move<T>(items: T[], index: number, direction: -1 | 1): void {
-  const target = index + direction
-  if (index < 0 || target < 0 || target >= items.length) return
-  ;[items[index], items[target]] = [items[target], items[index]]
+/** Öğeleri verilen anahtar sırasına dizer. Liste bu arada değiştiyse (eklenen/silinen) reddeder. */
+function reorder<T>(items: T[], keyOf: (item: T) => string, order: unknown): T[] {
+  const keys = z.array(z.string()).parse(order)
+  const byKey = new Map(items.map((item) => [keyOf(item), item]))
+  if (keys.length !== items.length || new Set(keys).size !== keys.length || !keys.every((k) => byKey.has(k))) {
+    throw new Error('Liste değişmiş, sayfayı yenile')
+  }
+  return keys.map((k) => byKey.get(k)!)
 }
 
 const optionalText = (max: number) =>
@@ -111,11 +115,9 @@ export async function updateProject(id: string, formData: FormData) {
   await save(list)
 }
 
-export async function moveProject(id: string, direction: -1 | 1) {
+export async function reorderProjects(ids: string[]) {
   await requireAdmin()
-  const list = await readProjects()
-  move(list, list.findIndex((p) => p.id === id), direction)
-  await save(list)
+  await save(reorder(await readProjects(), (p) => p.id, ids))
 }
 
 export async function deleteProject(id: string) {
@@ -174,11 +176,11 @@ export async function confirmUpload(
   return { ok: true }
 }
 
-export async function moveMedia(projectId: string, path: string, direction: -1 | 1) {
+export async function reorderMedia(projectId: string, paths: string[]) {
   await requireAdmin()
   const list = await readProjects()
   const project = findProject(list, projectId)
-  move(project.media, project.media.findIndex((m) => m.path === path), direction)
+  project.media = reorder(project.media, (m) => m.path, paths)
   await save(list)
 }
 
