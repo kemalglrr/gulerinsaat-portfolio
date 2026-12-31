@@ -3,7 +3,7 @@
 import { ProjectWithMedia } from '@/lib/types/database'
 import { getProjectDuration } from '@/lib/utils'
 import { X, MapPin, Calendar } from 'lucide-react'
-import Image from 'next/image'
+import Image, { getImageProps } from 'next/image'
 import { useState, useEffect } from 'react'
 import Lightbox from 'yet-another-react-lightbox'
 import Zoom from 'yet-another-react-lightbox/plugins/zoom'
@@ -34,8 +34,10 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
   const images = project.media?.filter(m => m.media_type === 'image') || []
   const videos = project.media?.filter(m => m.media_type === 'video') || []
 
+  // Lightbox kendi <img>'ini çizer; zoom sınırını görselin gerçek boyutundan hesaplar.
+  // Kaynak olarak next/image'ın 1920px webp sürümü (orijinaller 16MB'a kadar çıkabiliyor).
   const lightboxSlides = images.map(img => ({
-    src: img.public_url,
+    src: getImageProps({ src: img.public_url, alt: '', fill: true, sizes: '100vw' }).props.src,
     alt: project.title
   }))
 
@@ -170,26 +172,6 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
           slides={lightboxSlides}
           index={lightboxIndex}
           plugins={[Zoom]}
-          render={{
-            slide: ({ slide, rect }) => (
-              <div
-                style={{
-                  position: 'relative',
-                  width: rect.width,
-                  height: rect.height,
-                }}
-              >
-                <Image
-                  src={slide.src}
-                  alt={slide.alt ?? ''}
-                  fill
-                  sizes="100vw"
-                  style={{ objectFit: 'contain' }}
-                  priority
-                />
-              </div>
-            ),
-          }}
           zoom={{
             maxZoomPixelRatio: 3,
             zoomInMultiplier: 2,
