@@ -16,9 +16,13 @@ const nextConfig: NextConfig = {
         pathname: '/**',
       },
     ],
-    formats: ['image/webp', 'image/avif'],
-    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
-    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
+    // Vercel Hobby: ayda 5.000 dönüştürme. Her format × genişlik ayrı sayılır,
+    // o yüzden sadece webp ve az sayıda genişlik.
+    formats: ['image/webp'],
+    deviceSizes: [640, 828, 1200, 1920],
+    imageSizes: [64, 128, 384], // 64/128: logo (1x/2x), 384: modal küçük resimleri
+    // R2'deki dosyalar benzersiz adla yükleniyor, içerik değişmiyor → 31 gün önbellek.
+    minimumCacheTTL: 2678400,
   },
 };
 
